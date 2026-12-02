@@ -68,6 +68,12 @@
     input{min-width:0;padding:6px 2px;font-size:13px}
   }
 
+  .proj{margin:0 0 16px}
+  .projgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .proj label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gray);margin:0 0 10px}
+  .proj input{text-align:left;font-weight:600;font-size:14px;padding:9px 10px;margin-top:5px;min-width:0}
+  .proj .full{display:block;margin:0}
+  @media(max-width:640px){.projgrid{grid-template-columns:1fr;gap:0}}
   .method{border:1px solid var(--line);background:var(--wash);border-radius:14px;padding:16px 18px;margin:22px 0 40px;font-size:13.5px;color:var(--gray)}
   .method b{color:var(--navy)}
   .method code{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px}
@@ -76,7 +82,7 @@
   .printhead{display:none}
   @page{margin:14mm}
   @media print{
-    .strip,header.top,.toolbar,footer,.method,.lede{display:none}
+    .strip,header.top,.toolbar,footer,.method,.lede,.proj{display:none}
     .printhead{display:flex;justify-content:space-between;align-items:baseline;
       border-bottom:2px solid #0B2D5A;padding-bottom:8px;margin:0 0 14px}
     .ph-brand{font-weight:800;font-size:19px;color:#0B2D5A;letter-spacing:-.4px}
@@ -111,8 +117,17 @@
     <div class="stat"><div class="k">Est. annual</div><div class="v" id="r-yr">0</div><div class="u">kWh / yr</div></div>
   </div>
 
+  <div class="card proj">
+    <h2>For the lender</h2>
+    <div class="projgrid">
+      <label>Client name<input type="text" id="proj-name" autocomplete="off" placeholder="Jane and John Smith"></label>
+      <label>Property address<input type="text" id="proj-addr" autocomplete="off" placeholder="12 Main St, Cranston, RI 02920"></label>
+    </div>
+    <label class="full">Notes (optional)<input type="text" id="proj-note" autocomplete="off" placeholder="Heat pump and EV added 2026, two occupants"></label>
+  </div>
+
   <div class="toolbar">
-    <button class="primary" type="button" id="savepdf">Save PDF</button>
+    <button class="primary" type="button" id="savepdf">Download PDF</button>
     <button class="ghost" type="button" onclick="window.print()">Print</button>
     <button class="ghost" type="button" id="reset">Clear all loads</button>
     <span class="hint" id="hint">No loads entered yet.</span>
@@ -916,6 +931,28 @@
     return out;
   }
 
+  var pName = document.getElementById('proj-name');
+  var pAddr = document.getElementById('proj-addr');
+  var pNote = document.getElementById('proj-note');
+  function proj() {
+    return {
+      name: (pName.value || '').trim(),
+      addr: (pAddr.value || '').trim(),
+      note: (pNote.value || '').trim()
+    };
+  }
+  function wrap(doc, text, x, y, maxW, lh) {
+    var words = text.split(/\s+/), line = '', out = y;
+    for (var i = 0; i < words.length; i++) {
+      var t = line ? line + ' ' + words[i] : words[i];
+      if (doc.getTextWidth(t) > maxW && line) {
+        doc.text(line, x, out); out += lh; line = words[i];
+      } else { line = t; }
+    }
+    if (line) { doc.text(line, x, out); out += lh; }
+    return out;
+  }
+
   function buildPdf(JsPDF) {
     var doc = new JsPDF({ unit: 'pt', format: 'letter', compress: true });
     var W = 612, H = 792, M = 48, NAVY = [11, 45, 90], BLUE = [11, 77, 168], GRAY = [91, 107, 130], LINE = [215, 222, 234];
@@ -935,7 +972,29 @@
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
     doc.text('knowsolar.com   (401) 358-6062', W - M, 62, { align: 'right' });
 
-    y = 120;
+    var P = proj();
+    y = 118;
+    if (P.name || P.addr || P.note) {
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(GRAY[0], GRAY[1], GRAY[2]);
+      doc.text('PREPARED FOR', M, y);
+      y += 14;
+      if (P.name) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
+        doc.text(P.name, M, y); y += 14;
+      }
+      if (P.addr) {
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(GRAY[0], GRAY[1], GRAY[2]);
+        y = wrap(doc, P.addr, M, y, W - M * 2, 12);
+      }
+      if (P.note) {
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(GRAY[0], GRAY[1], GRAY[2]);
+        y = wrap(doc, P.note, M, y + 2, W - M * 2, 11.5);
+      }
+      doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.line(M, y + 4, W - M, y + 4);
+      y += 22;
+    } else {
+      y = 120;
+    }
     var stats = [
       ['Continuous', last.cont.toFixed(2), 'kW'],
       ['Surge', last.surge.toFixed(2), 'kW'],
@@ -981,6 +1040,13 @@
       cols.forEach(function (c) { doc.text(c.t.toUpperCase(), c.x, y + 12, { align: c.a }); });
       y += 18;
     }
+    function runHead() {
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
+      doc.text('KnowSolar', M, 42);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(GRAY[0], GRAY[1], GRAY[2]);
+      doc.text('Load Calculation' + (P.name ? ', ' + P.name : '') + (P.addr ? ', ' + P.addr : ''), M, 54);
+      doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.line(M, 62, W - M, 62);
+    }
     head();
 
     doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
@@ -990,7 +1056,7 @@
       y += 26;
     } else {
       data.forEach(function (r, i) {
-        if (y > H - 150) { doc.addPage(); y = 60; head(); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); }
+        if (y > H - 150) { doc.addPage(); runHead(); y = 76; head(); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); }
         if (i % 2 === 0) { doc.setFillColor(248, 250, 253); doc.rect(M, y, W - M * 2, 16, 'F'); }
         doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
         var nm = r.name.length > 42 ? r.name.slice(0, 41) + '...' : r.name;
@@ -1014,7 +1080,7 @@
       y += 24;
     }
 
-    if (y > H - 170) { doc.addPage(); y = 60; }
+    if (y > H - 170) { doc.addPage(); runHead(); y = 76; }
     doc.setFillColor(243, 246, 251); doc.setDrawColor(LINE[0], LINE[1], LINE[2]);
     doc.roundedRect(M, y, W - M * 2, 74, 6, 6, 'FD');
     doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
@@ -1030,7 +1096,18 @@
     doc.text('Loads and run hours are the customer inputs. This is an energy estimate to size against, not a production', M, y);
     doc.text('or savings guarantee. KnowSolar, knowsolar.com, (401) 358-6062.', M, y + 11);
 
-    doc.save('KnowSolar Load Calculator ' + today.toISOString().slice(0, 10) + '.pdf');
+    var pages = doc.getNumberOfPages();
+    if (pages > 1) {
+      for (var pi = 1; pi <= pages; pi++) {
+        doc.setPage(pi);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(GRAY[0], GRAY[1], GRAY[2]);
+        doc.text('Page ' + pi + ' of ' + pages, W - M, H - 24, { align: 'right' });
+        doc.text('KnowSolar  knowsolar.com  (401) 358-6062', M, H - 24);
+      }
+    }
+
+    var tag = P.name ? ' - ' + P.name.replace(/[^A-Za-z0-9 ]+/g, '').replace(/\s+/g, ' ').trim() : '';
+    doc.save('KnowSolar Load Calculator' + tag + ' ' + today.toISOString().slice(0, 10) + '.pdf');
   }
 
   var saveBtn = document.getElementById('savepdf');
@@ -1048,8 +1125,20 @@
     });
   });
 
-  document.getElementById('ph-meta').textContent = 'Load summary, ' +
-    new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  function metaLine() {
+    var P = proj();
+    var bits = [];
+    if (P.name) bits.push(P.name);
+    if (P.addr) bits.push(P.addr);
+    bits.push('Load summary, ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }));
+    return bits.join('  \u00b7  ');
+  }
+  ['proj-name', 'proj-addr'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () {
+      document.getElementById('ph-meta').textContent = metaLine();
+    });
+  });
+  document.getElementById('ph-meta').textContent = metaLine();
 
   calc();
 })();
