@@ -439,6 +439,82 @@
     </table>
   </section>
   <section class="card">
+    <h2>Laundry Room</h2>
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2" class="nm">Load</th><th rowspan="2" class="w">Running</th>
+          <th rowspan="2">Qty</th>
+          <th colspan="2" class="grp">Summer</th>
+          <th colspan="2" class="grp">Winter</th>
+          <th colspan="2" class="grp">kWh / day</th>
+        </tr>
+        <tr>
+          <th>Hrs / day</th><th>Days / wk</th>
+          <th>Hrs / day</th><th>Days / wk</th>
+          <th class="grp">Sum</th><th class="grp">Win</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr data-row="washingMachine" data-cont="500.0" data-surge="1000.0">
+        <td class="nm">Washing Machine**</td>
+        <td class="w">500 W</td>
+        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Washing Machine**"></td>
+        <td><input type="number" min="0" step="any" value="1" data-f="hs" aria-label="Summer hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="2" data-f="ds" aria-label="Summer days per week"></td>
+        <td><input type="number" min="0" step="any" value="1" data-f="hw" aria-label="Winter hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="2" data-f="dw" aria-label="Winter days per week"></td>
+        <td class="e" data-out="s">0.0</td>
+        <td class="e" data-out="w">0.0</td>
+      </tr>
+      <tr data-row="dryerElectric" data-cont="3500.0" data-surge="3500.0">
+        <td class="nm">Dryer (Electric)</td>
+        <td class="w">3500 W</td>
+        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Dryer (Electric)"></td>
+        <td><input type="number" min="0" step="any" value="1" data-f="hs" aria-label="Summer hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="2" data-f="ds" aria-label="Summer days per week"></td>
+        <td><input type="number" min="0" step="any" value="1" data-f="hw" aria-label="Winter hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="2" data-f="dw" aria-label="Winter days per week"></td>
+        <td class="e" data-out="s">0.0</td>
+        <td class="e" data-out="w">0.0</td>
+      </tr>
+      <tr data-row="dryerGas" data-cont="400.0" data-surge="400.0">
+        <td class="nm">Dryer (Gas)</td>
+        <td class="w">400 W</td>
+        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Dryer (Gas)"></td>
+        <td><input type="number" min="0" step="any" value="0" data-f="hs" aria-label="Summer hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="0" data-f="ds" aria-label="Summer days per week"></td>
+        <td><input type="number" min="0" step="any" value="0" data-f="hw" aria-label="Winter hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="0" data-f="dw" aria-label="Winter days per week"></td>
+        <td class="e" data-out="s">0.0</td>
+        <td class="e" data-out="w">0.0</td>
+      </tr>
+      <tr data-row="clothesIron" data-cont="1000.0" data-surge="1000.0">
+        <td class="nm">Clothes Iron</td>
+        <td class="w">1000 W</td>
+        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Clothes Iron"></td>
+        <td><input type="number" min="0" step="any" value="0" data-f="hs" aria-label="Summer hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="0" data-f="ds" aria-label="Summer days per week"></td>
+        <td><input type="number" min="0" step="any" value="0" data-f="hw" aria-label="Winter hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="0" data-f="dw" aria-label="Winter days per week"></td>
+        <td class="e" data-out="s">0.0</td>
+        <td class="e" data-out="w">0.0</td>
+      </tr>
+      <tr data-row="laundryVentFan" data-cont="120.0" data-surge="120.0">
+        <td class="nm">Laundry Vent Fan</td>
+        <td class="w">120 W</td>
+        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Laundry Vent Fan"></td>
+        <td><input type="number" min="0" step="any" value="0.5" data-f="hs" aria-label="Summer hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="2" data-f="ds" aria-label="Summer days per week"></td>
+        <td><input type="number" min="0" step="any" value="0.5" data-f="hw" aria-label="Winter hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="2" data-f="dw" aria-label="Winter days per week"></td>
+        <td class="e" data-out="s">0.0</td>
+        <td class="e" data-out="w">0.0</td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
     <h2>Electrical</h2>
     <table>
       <thead>
@@ -697,6 +773,28 @@
         <td class="e" data-out="s">0.0</td>
         <td class="e" data-out="w">0.0</td>
       </tr>
+      <tr data-row="pelletStove" data-cont="400.0" data-surge="800.0">
+        <td class="nm">Pellet Stove</td>
+        <td class="w">400 W</td>
+        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Pellet Stove"></td>
+        <td><input type="number" min="0" step="any" value="0" data-f="hs" aria-label="Summer hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="0" data-f="ds" aria-label="Summer days per week"></td>
+        <td><input type="number" min="0" step="any" value="6" data-f="hw" aria-label="Winter hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="7" data-f="dw" aria-label="Winter days per week"></td>
+        <td class="e" data-out="s">0.0</td>
+        <td class="e" data-out="w">0.0</td>
+      </tr>
+      <tr data-row="dehumidifier" data-cont="700.0" data-surge="700.0">
+        <td class="nm">Dehumidifier</td>
+        <td class="w">700 W</td>
+        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Dehumidifier"></td>
+        <td><input type="number" min="0" step="any" value="8" data-f="hs" aria-label="Summer hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="7" data-f="ds" aria-label="Summer days per week"></td>
+        <td><input type="number" min="0" step="any" value="0" data-f="hw" aria-label="Winter hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="0" data-f="dw" aria-label="Winter days per week"></td>
+        <td class="e" data-out="s">0.0</td>
+        <td class="e" data-out="w">0.0</td>
+      </tr>
       </tbody>
     </table>
   </section>
@@ -726,50 +824,6 @@
         <td><input type="number" min="0" max="7" step="1" value="0.5" data-f="ds" aria-label="Summer days per week"></td>
         <td><input type="number" min="0" step="any" value="0.5" data-f="hw" aria-label="Winter hours per day"></td>
         <td><input type="number" min="0" max="7" step="1" value="0.5" data-f="dw" aria-label="Winter days per week"></td>
-        <td class="e" data-out="s">0.0</td>
-        <td class="e" data-out="w">0.0</td>
-      </tr>
-      <tr data-row="clothesIron" data-cont="1000.0" data-surge="1000.0">
-        <td class="nm">Clothes Iron</td>
-        <td class="w">1000 W</td>
-        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Clothes Iron"></td>
-        <td><input type="number" min="0" step="any" value="0" data-f="hs" aria-label="Summer hours per day"></td>
-        <td><input type="number" min="0" max="7" step="1" value="0" data-f="ds" aria-label="Summer days per week"></td>
-        <td><input type="number" min="0" step="any" value="0" data-f="hw" aria-label="Winter hours per day"></td>
-        <td><input type="number" min="0" max="7" step="1" value="0" data-f="dw" aria-label="Winter days per week"></td>
-        <td class="e" data-out="s">0.0</td>
-        <td class="e" data-out="w">0.0</td>
-      </tr>
-      <tr data-row="washingMachine" data-cont="500.0" data-surge="1000.0">
-        <td class="nm">Washing Machine**</td>
-        <td class="w">500 W</td>
-        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Washing Machine**"></td>
-        <td><input type="number" min="0" step="any" value="1" data-f="hs" aria-label="Summer hours per day"></td>
-        <td><input type="number" min="0" max="7" step="1" value="2" data-f="ds" aria-label="Summer days per week"></td>
-        <td><input type="number" min="0" step="any" value="1" data-f="hw" aria-label="Winter hours per day"></td>
-        <td><input type="number" min="0" max="7" step="1" value="2" data-f="dw" aria-label="Winter days per week"></td>
-        <td class="e" data-out="s">0.0</td>
-        <td class="e" data-out="w">0.0</td>
-      </tr>
-      <tr data-row="dryerElectric" data-cont="3500.0" data-surge="3500.0">
-        <td class="nm">Dryer (Electric)</td>
-        <td class="w">3500 W</td>
-        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Dryer (Electric)"></td>
-        <td><input type="number" min="0" step="any" value="1" data-f="hs" aria-label="Summer hours per day"></td>
-        <td><input type="number" min="0" max="7" step="1" value="2" data-f="ds" aria-label="Summer days per week"></td>
-        <td><input type="number" min="0" step="any" value="1" data-f="hw" aria-label="Winter hours per day"></td>
-        <td><input type="number" min="0" max="7" step="1" value="2" data-f="dw" aria-label="Winter days per week"></td>
-        <td class="e" data-out="s">0.0</td>
-        <td class="e" data-out="w">0.0</td>
-      </tr>
-      <tr data-row="dryerGas" data-cont="400.0" data-surge="400.0">
-        <td class="nm">Dryer (Gas)</td>
-        <td class="w">400 W</td>
-        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Dryer (Gas)"></td>
-        <td><input type="number" min="0" step="any" value="0" data-f="hs" aria-label="Summer hours per day"></td>
-        <td><input type="number" min="0" max="7" step="1" value="0" data-f="ds" aria-label="Summer days per week"></td>
-        <td><input type="number" min="0" step="any" value="0" data-f="hw" aria-label="Winter hours per day"></td>
-        <td><input type="number" min="0" max="7" step="1" value="0" data-f="dw" aria-label="Winter days per week"></td>
         <td class="e" data-out="s">0.0</td>
         <td class="e" data-out="w">0.0</td>
       </tr>
@@ -805,6 +859,17 @@
         <td class="e" data-out="s">0.0</td>
         <td class="e" data-out="w">0.0</td>
       </tr>
+      <tr data-row="sumpPump" data-cont="800.0" data-surge="2000.0">
+        <td class="nm">Sump Pump</td>
+        <td class="w">800 W</td>
+        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Sump Pump"></td>
+        <td><input type="number" min="0" step="any" value="0.5" data-f="hs" aria-label="Summer hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="7" data-f="ds" aria-label="Summer days per week"></td>
+        <td><input type="number" min="0" step="any" value="0.25" data-f="hw" aria-label="Winter hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="7" data-f="dw" aria-label="Winter days per week"></td>
+        <td class="e" data-out="s">0.0</td>
+        <td class="e" data-out="w">0.0</td>
+      </tr>
       <tr data-row="waterPurification" data-cont="250.0" data-surge="250.0">
         <td class="nm">Water Purification</td>
         <td class="w">250 W</td>
@@ -812,6 +877,17 @@
         <td><input type="number" min="0" step="any" value="1" data-f="hs" aria-label="Summer hours per day"></td>
         <td><input type="number" min="0" max="7" step="1" value="7" data-f="ds" aria-label="Summer days per week"></td>
         <td><input type="number" min="0" step="any" value="1" data-f="hw" aria-label="Winter hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="7" data-f="dw" aria-label="Winter days per week"></td>
+        <td class="e" data-out="s">0.0</td>
+        <td class="e" data-out="w">0.0</td>
+      </tr>
+      <tr data-row="garageDoorOpener" data-cont="550.0" data-surge="1100.0">
+        <td class="nm">Garage Door Opener</td>
+        <td class="w">550 W</td>
+        <td><input type="number" min="0" step="1" value="0" data-f="qty" aria-label="Quantity of Garage Door Opener"></td>
+        <td><input type="number" min="0" step="any" value="0.1" data-f="hs" aria-label="Summer hours per day"></td>
+        <td><input type="number" min="0" max="7" step="1" value="7" data-f="ds" aria-label="Summer days per week"></td>
+        <td><input type="number" min="0" step="any" value="0.1" data-f="hw" aria-label="Winter hours per day"></td>
         <td><input type="number" min="0" max="7" step="1" value="7" data-f="dw" aria-label="Winter days per week"></td>
         <td class="e" data-out="s">0.0</td>
         <td class="e" data-out="w">0.0</td>
