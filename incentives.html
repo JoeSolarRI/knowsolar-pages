@@ -119,11 +119,11 @@ tr:last-child th,tr:last-child td{border-bottom:none}
 .q b{font-weight:700}
 .q span{display:block;margin-top:5px;font-size:13px;color:#5A6577}
 
-/* our policy */
-.ours{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
-@media(max-width:760px){.ours{grid-template-columns:1fr}}
-.our{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#16233D}
-.our .tick{flex:0 0 22px;height:22px;border-radius:50%;background:#0B4DA8;display:flex;align-items:center;justify-content:center}
+/* what varies between installers */
+.varies{list-style:none;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:800px){.varies{grid-template-columns:1fr}}
+.varies li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #E5EAF2;border-radius:11px;padding:16px 18px;font-size:14.5px;color:#16233D;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.varies li::before{content:"";flex:0 0 7px;height:7px;margin-top:8px;border-radius:50%;background:#F59A1B}
 
 /* cta */
 .cta{margin:56px auto;max-width:1080px;padding:0 20px}
@@ -358,20 +358,29 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
   </div>
 </section>
 
-<!-- ============ HOW WE DO IT ============ -->
+<!-- ============ WHAT VARIES BETWEEN INSTALLERS ============ -->
 <section class="section band">
   <div class="sec-inner">
-    <span class="sec-label">How we do it</span>
-    <h2>Our answer to all eight</h2>
-    <p class="sec-intro">We are a broker, not an installer. Installers compete for the job, you pick the winner, and we sit on your side of the table with the paperwork.</p>
+    <span class="sec-label">Where two quotes really differ</span>
+    <h2>These are the things that can be different between installers</h2>
+    <p class="sec-intro">Same roof, same utility, same program, and two quotes that look nothing alike. Most of that gap is not the equipment. It is how each company handles the money around it. None of it is illegal and none of it is standardized, so it is worth asking about line by line.</p>
 
-    <div class="ours">
-      <div class="our"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>The grant appears as its own line on your proposal, before you sign anything.</span></div>
-      <div class="our"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>We file the application, chase the documents, and follow it to the inspection.</span></div>
-      <div class="our"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>We run net metering and REG side by side and show you both numbers.</span></div>
-      <div class="our"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>Battery money is checked the week we price it, not quoted from a brochure.</span></div>
-      <div class="our"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>If a program is closed, out of funds, or waiting on a new rate, you hear that from us first.</span></div>
-      <div class="our"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span>No lease sold as ownership. If the company keeps the incentives, we say so out loud.</span></div>
+    <ul class="varies">
+      <li>Some apply for the state grant for you. Some tell you to file it yourself after the job.</li>
+      <li>Some charge a fee to do the paperwork. Some hold a slice of the grant back as a service charge. Some do it for nothing because it wins them the job.</li>
+      <li>Some price the grant as a discount at signing. Some promise it as a check months later, and you are the one waiting on it.</li>
+      <li>Some show you the award letter before you sign anything. Some never mention the grant exists.</li>
+      <li>Some keep the tax credits and the state money because they own the system on paper. That is what a lease or a PPA is.</li>
+      <li>Some use banks and finance companies that build your incentive into the payment, so the low monthly number already assumes money you have not received.</li>
+      <li>Some quote net metering. Some quote REG. Very few run both to see which one wins on your roof.</li>
+      <li>Some include the battery money. Some leave it off because it is extra work.</li>
+      <li>Some handle the inspection and the final documents after install. Some are hard to reach once the job is done.</li>
+      <li>Some will tell you what the grant is worth today and what it might be next round. Some quote a number that expired two rounds ago.</li>
+    </ul>
+
+    <div class="pull">
+      <p>Nothing forces any of this to be the same from one company to the next. That is exactly why the eight questions above are worth more than any brochure.</p>
+      <span>You are not shopping for the best panel. You are shopping for who is honest about the money.</span>
     </div>
   </div>
 </section>
