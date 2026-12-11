@@ -476,7 +476,6 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
       <li>Massachusetts ConnectedSolutions: Mass Save program terms, rates set per utility.</li>
       <li>Connecticut Energy Storage Solutions incentive levels: Connecticut Green Bank program update, October 2026.</li>
       <li>Connecticut residential solar program status: Connecticut Green Bank, Residential Solar Investment Program closed to new applications.</li>
-      <li>Federal residential credit termination: Section 25D, terminated for property placed in service after December 31, 2025. Commercial credit: Section 48E, 30% base plus 10% domestic content.</li>
     </ul>
     <p class="src-disc">Incentive programs are set by state agencies and utilities and can change without notice. Nothing on this page is a quote, a guarantee of eligibility, or tax advice. Your actual numbers come from the program's own published terms on the day you sign, and tax questions go to your accountant.</p>
   </div>
@@ -582,7 +581,7 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
     $('bFive').textContent = money(summer*5);
 
     var vals=[], labs=[];
-    for(var i=1;i<=6;i++){ vals.push(m.kw*i*st.rate*CONS); labs.push(i===1?'1':'x'+i); }
+    for(var i=1;i<=6;i++){ vals.push(m.kw*i*st.rate*CONS); labs.push(String(i)); }
     bars($('bChart'), vals, labs, n-1, 'per summer');
 
     $('bNote').innerHTML = '<b>How we got there.</b> ' + (bState==='CT'
