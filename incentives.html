@@ -10,7 +10,7 @@
 <meta property="og:description" content="The REF grant, battery money, production payments, and the four ways companies handle incentives. Every number dated and sourced.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://knowsolar.com/incentives">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who gets the Rhode Island REF grant?","acceptedAnswer":{"@type":"Answer","text":"The grant is paid by check to the installer, not to the homeowner. RI Commerce describes the grant as repaying the installer for a discount they gave you upfront, so the money reaches you as a lower price at signing. Ask for the award letter before you sign."}},{"@type":"Question","name":"Is the 30% federal solar tax credit still available in 2026?","acceptedAnswer":{"@type":"Answer","text":"No. The residential clean energy credit ended for systems placed in service after December 31, 2025. Commercial projects still qualify for a 30% base credit plus a 10% domestic content bonus for projects placed in service through 2027."}},{"@type":"Question","name":"How much is the Rhode Island REF grant?","acceptedAnswer":{"@type":"Answer","text":"The last published round paid $1.65 per watt up to $14,500, plus $5,000 when a battery was included. The next small scale round opens March 3, 2027 and the rate is set with the round, so the number is not knowable until it is published."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who gets the Rhode Island REF grant?","acceptedAnswer":{"@type":"Answer","text":"The grant is paid by check to the installer, not to the homeowner. RI Commerce describes the grant as repaying the installer for a discount they gave you upfront, so the money reaches you as a lower price at signing. Ask for the award letter before you sign."}},{"@type":"Question","name":"How much is the Rhode Island REF grant?","acceptedAnswer":{"@type":"Answer","text":"The last published round paid $1.65 per watt up to $14,500, plus $5,000 when a battery was included. The next small scale round opens March 3, 2027 and the rate is set with the round, so the number is not knowable until it is published."}}]}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Wix Madefor',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#FFFFFF;color:#0E1B33;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -97,19 +97,40 @@ td b{color:#0B4DA8}
 tr:last-child th,tr:last-child td{border-bottom:none}
 .note-line{margin-top:14px;font-size:12.5px;color:#8A93A6}
 
-/* federal */
-.fed{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-@media(max-width:800px){.fed{grid-template-columns:1fr}}
-.fed-card{border-radius:14px;padding:26px;border:1px solid #E5EAF2;background:#fff}
-.fed-card.dead{background:#FBFCFE;border-color:#E0E6F0}
-.fed-card.live{background:linear-gradient(150deg,#0A3F7E,#052A5E);border-color:#0A3F7E;color:#fff}
-.fed-k{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A93A6}
-.fed-card.live .fed-k{color:#FFC53D}
-.fed-big{font-size:clamp(26px,4vw,34px);font-weight:800;letter-spacing:-.02em;margin-top:10px}
-.fed-card.dead .fed-big{color:#9B1C1C;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:rgba(155,28,28,.35)}
-.fed-card.live .fed-big{color:#fff}
-.fed-card p{margin-top:12px;font-size:14px;color:#5A6577}
-.fed-card.live p{color:rgba(255,255,255,.82)}
+/* calculators */
+.calc-card{background:#fff;border:1px solid #E5EAF2;border-radius:16px;padding:26px;margin-top:30px;box-shadow:0 1px 3px rgba(15,23,42,.05),0 12px 30px rgba(15,23,42,.06)}
+.ctl{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
+.ctl-g{display:flex;flex-direction:column;gap:7px}
+.ctl-l{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A93A6}
+.seg{display:inline-flex;border:1px solid #D7DEEA;border-radius:9px;overflow:hidden;background:#F6F9FF}
+.seg button{font-family:inherit;font-size:13.5px;font-weight:600;color:#5A6577;background:transparent;border:none;padding:10px 14px;cursor:pointer}
+.seg button+button{border-left:1px solid #D7DEEA}
+.seg button.on{background:#0B4DA8;color:#fff}
+.ctl select{font-family:inherit;font-size:14px;font-weight:600;color:#0E1B33;border:1px solid #D7DEEA;border-radius:9px;padding:10px 12px;background:#fff;min-width:230px}
+.stepper{display:inline-flex;align-items:center;border:1px solid #D7DEEA;border-radius:9px;background:#fff;overflow:hidden}
+.stepper button{width:40px;height:40px;border:none;background:#F6F9FF;color:#0B4DA8;font-size:20px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1}
+.stepper button:hover{background:#EAF1FC}
+.stepper input{width:96px;height:40px;border:none;text-align:center;font-family:inherit;font-size:15px;font-weight:700;color:#0E1B33;background:#fff;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper .unit{padding-right:10px;font-size:11.5px;color:#8A93A6;font-weight:700}
+.lichk{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:#16233D;background:#fff;border:1px solid #D7DEEA;border-radius:9px;padding:11px 14px;cursor:pointer}
+.lichk input{width:17px;height:17px;accent-color:#0B4DA8;cursor:pointer}
+.bstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+@media(max-width:700px){.bstats{grid-template-columns:1fr}}
+.bstat{background:#F6F9FF;border:1px solid #DDE6F4;border-radius:12px;padding:16px 18px}
+.bstat.hi{background:linear-gradient(150deg,#0A3F7E,#052A5E);border-color:#0A3F7E}
+.bstat span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A93A6}
+.bstat b{display:block;margin-top:7px;font-size:clamp(21px,3.2vw,27px);font-weight:800;color:#0B4DA8;letter-spacing:-.02em;line-height:1.1}
+.bstat i{display:block;margin-top:6px;font-size:12px;color:#8A93A6;font-style:normal;line-height:1.35}
+.bstat.hi span{color:#FFC53D}
+.bstat.hi b{color:#fff}
+.bstat.hi i{color:rgba(255,255,255,.7)}
+.chart{margin-top:28px}
+.chart-t{font-size:12.5px;font-weight:700;color:#5A6577;margin-bottom:8px}
+.chart svg{width:100%;height:auto;display:block}
+.chart-x{display:flex;justify-content:space-between;font-size:11.5px;color:#A0A8B8;margin-top:4px}
+.calc-note{margin-top:18px;font-size:12.5px;color:#8A93A6;line-height:1.55;max-width:820px}
+.calc-note b{color:#5A6577}
 
 /* questions */
 .q-list{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -314,27 +335,78 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
   </div>
 </section>
 
-<!-- ============ FEDERAL ============ -->
-<section class="section band">
+<!-- ============ BATTERY MONEY ============ -->
+<section class="section band" id="battery-money">
   <div class="sec-inner">
-    <span class="sec-label">The federal picture</span>
-    <h2>The 30% is gone for homeowners. Anybody who says otherwise is selling 2025.</h2>
-    <p class="sec-intro">This is the biggest change in the market and the easiest place to get lied to, usually by accident, because a lot of companies are still running last year's proposal template.</p>
+    <span class="sec-label">Battery money</span>
+    <h2>What a battery pays you</h2>
+    <p class="sec-intro">A battery earns money two ways: something at install, and a check every summer for letting the utility use a slice of it on the hottest afternoons. Move the state, the battery and the count. Every number below is already cut to 85% of what the programs advertise.</p>
 
-    <div class="fed">
-      <div class="fed-card dead">
-        <div class="fed-k">Residential</div>
-        <div class="fed-big">30%</div>
-        <p>The residential clean energy credit ended for systems placed in service after <b>December 31, 2025</b>. For a 2026 homeowner install, there is no 30% federal credit to claim. If a quote in front of you still shows one, ask who is claiming it and on what tax return.</p>
+    <div class="calc-card">
+      <div class="ctl">
+        <div class="ctl-g"><span class="ctl-l">State</span>
+          <div class="seg" id="bState"><button type="button" data-s="RI" class="on">Rhode Island</button><button type="button" data-s="MA">Massachusetts</button><button type="button" data-s="CT">Connecticut</button></div>
+        </div>
+        <div class="ctl-g"><span class="ctl-l">Battery</span>
+          <select id="bModel">
+            <option value="tesla">Tesla Powerwall 3 &middot; 13.5 kWh</option>
+            <option value="enphase">Enphase IQ 10 &middot; 10 kWh</option>
+            <option value="franklin">Franklin WH 15 &middot; 15 kWh</option>
+          </select>
+        </div>
+        <div class="ctl-g"><span class="ctl-l">How many</span>
+          <div class="stepper"><button type="button" id="bMinus" aria-label="one fewer">&minus;</button><input id="bCount" type="number" value="1" min="1" max="6" step="1" aria-label="battery count"><button type="button" id="bPlus" aria-label="one more">+</button></div>
+        </div>
       </div>
-      <div class="fed-card live">
-        <div class="fed-k">Commercial</div>
-        <div class="fed-big">40%</div>
-        <p>Businesses are in a different lane. A commercial project still qualifies for a <b>30% base credit plus a 10% domestic content bonus</b> for projects placed in service through 2027, and that stacks with accelerated depreciation. The begin construction rules matter, so the date on the paperwork is part of the deal.</p>
+
+      <div class="bstats">
+        <div class="bstat"><span>At install</span><b id="bUp">$0</b><i id="bUpNote">&nbsp;</i></div>
+        <div class="bstat hi"><span>Every summer</span><b id="bSummer">$0</b><i>one payment a year, after the season</i></div>
+        <div class="bstat"><span>Five summers</span><b id="bFive">$0</b><i>if the rate holds</i></div>
       </div>
+
+      <div class="chart">
+        <div class="chart-t">One summer, by how many batteries</div>
+        <svg id="bChart" viewBox="0 0 720 280" role="img" aria-label="Battery earnings per summer by battery count"></svg>
+        <div class="chart-x"><span>1 battery</span><span>6 batteries</span></div>
+      </div>
+
+      <p class="calc-note" id="bNote"></p>
     </div>
+  </div>
+</section>
 
-    <p class="lede" style="max-width:820px">That gap explains a lot of what you see advertised right now. When the homeowner credit went away, the companies that only knew how to sell it had to change something. Some got honest and started selling state programs properly. Some started selling leases, where the company still gets a federal credit because the company owns the system. Both of those are legitimate. Only one of them leaves you owning anything.</p>
+<!-- ============ SMART MONEY ============ -->
+<section class="section" id="smart-money">
+  <div class="sec-inner">
+    <span class="sec-label">Massachusetts only</span>
+    <h2>SMART money, by the kilowatt hour</h2>
+    <p class="sec-intro">Massachusetts pays a flat rate for every kilowatt hour your roof produces, on top of net metering. Three cents for most homes, six if you qualify as low income. Put your usage in and move it around.</p>
+
+    <div class="calc-card">
+      <div class="ctl">
+        <div class="ctl-g"><span class="ctl-l">Your yearly usage</span>
+          <div class="stepper"><button type="button" id="sMinus" aria-label="less">&minus;</button><input id="sUsage" type="number" value="8000" min="2000" max="24000" step="500" aria-label="yearly usage in kWh"><span class="unit">kWh</span><button type="button" id="sPlus" aria-label="more">+</button></div>
+        </div>
+        <div class="ctl-g"><span class="ctl-l">Rate</span>
+          <label class="lichk"><input type="checkbox" id="sLI"> I qualify as low income</label>
+        </div>
+      </div>
+
+      <div class="bstats">
+        <div class="bstat hi"><span>Every year</span><b id="sYear">$0</b><i>for 10 years on a system 25 kW or under</i></div>
+        <div class="bstat"><span>Over 10 years</span><b id="sTen">$0</b><i>if the rate holds</i></div>
+        <div class="bstat"><span>Rate used</span><b id="sRate">3&cent;</b><i id="sRateNote">per kWh produced</i></div>
+      </div>
+
+      <div class="chart">
+        <div class="chart-t">Yearly SMART money by yearly usage</div>
+        <svg id="sChart" viewBox="0 0 720 280" role="img" aria-label="SMART yearly payment by household usage"></svg>
+        <div class="chart-x"><span>2,000 kWh a year</span><span>24,000 kWh a year</span></div>
+      </div>
+
+      <p class="calc-note" id="sNote"></p>
+    </div>
   </div>
 </section>
 
@@ -422,5 +494,141 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
   <div class="foot-meta"><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></div>
   <div class="foot-meta">&copy; 2026 KnowSolar.com &mdash; All Rights Reserved.</div>
 </footer>
+<script>
+(function(){
+  var CONS = 0.85; /* every number on these two calculators is cut to 85% */
+
+  var STATE = {
+    RI: {rate:225, up:function(kwh){return 5000;}, upNote:'REF battery adder, per project, when the round includes it'},
+    MA: {rate:225, up:function(){return 0;}, upNote:'no upfront battery rebate for most homes'},
+    CT: {rate:300, up:function(kwh){return kwh*30;}, upNote:'Energy Storage Solutions, about $30 per kWh'}
+  };
+  var MODEL = {
+    tesla:    {name:'Tesla Powerwall 3', kwh:13.5, kw:5.0},
+    enphase:  {name:'Enphase IQ 10',     kwh:10,   kw:3.84},
+    franklin: {name:'Franklin WH 15',    kwh:15,   kw:5.0}
+  };
+
+  function money(v){ return '$' + Math.round(v).toLocaleString('en-US'); }
+  function short(v){
+    if(v >= 1000){ var k=v/1000; return '$' + (k>=10 ? Math.round(k) : k.toFixed(1)) + 'k'; }
+    return '$' + Math.round(v);
+  }
+
+  /* ---------- bar chart ---------- */
+  function bars(svg, values, labels, sel, ylab){
+    var W=720,H=280,pl=54,pr=16,pt=26,pb=44;
+    var max=Math.max.apply(null,values); if(!(max>0)) max=1; max=max*1.16;
+    var n=values.length, bw=(W-pl-pr)/n, out='';
+    for(var g=0;g<=3;g++){
+      var y=pt+(H-pt-pb)*(g/3), v=max*(1-g/3);
+      out+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#EEF2F8" stroke-width="1"/>';
+      out+='<text x="'+(pl-10)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#A0A8B8">'+short(v)+'</text>';
+    }
+    for(var i=0;i<n;i++){
+      var h=(H-pt-pb)*(values[i]/max), x=pl+i*bw+bw*0.2, w=bw*0.6, yy=H-pb-h;
+      var on=(i===sel);
+      out+='<rect x="'+x+'" y="'+yy+'" width="'+w+'" height="'+h+'" rx="6" fill="'+(on?'#F59A1B':'#CFE0F7')+'"/>';
+      out+='<text x="'+(x+w/2)+'" y="'+(yy-9)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+(on?'#8A5A00':'#8A93A6')+'">'+short(values[i])+'</text>';
+      out+='<text x="'+(x+w/2)+'" y="'+(H-pb+20)+'" text-anchor="middle" font-size="12.5" font-weight="'+(on?'800':'500')+'" fill="'+(on?'#0B4DA8':'#8A93A6')+'">'+labels[i]+'</text>';
+    }
+    out+='<text x="'+pl+'" y="'+(pt-8)+'" font-size="11" font-weight="700" fill="#A0A8B8">'+ylab+'</text>';
+    svg.innerHTML=out;
+  }
+
+  /* ---------- line chart ---------- */
+  function line(svg, xmin, xmax, fn, sel, ylab, ticks){
+    var W=720,H=280,pl=56,pr=20,pt=26,pb=44;
+    var ymax=fn(xmax); if(!(ymax>0)) ymax=1; ymax=ymax*1.16;
+    var X=function(v){ return pl+(W-pl-pr)*((v-xmin)/(xmax-xmin)); };
+    var Y=function(v){ return pt+(H-pt-pb)*(1-(v/ymax)); };
+    var out='', g, y, v;
+    for(g=0;g<=3;g++){
+      y=pt+(H-pt-pb)*(g/3); v=ymax*(1-g/3);
+      out+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#EEF2F8" stroke-width="1"/>';
+      out+='<text x="'+(pl-10)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#A0A8B8">'+short(v)+'</text>';
+    }
+    var pts=[], i, xv;
+    for(i=0;i<=80;i++){ xv=xmin+(xmax-xmin)*i/80; pts.push([X(xv),Y(fn(xv))]); }
+    var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+    for(i=1;i<pts.length;i++){ d+='L'+pts[i][0].toFixed(1)+' '+pts[i][1].toFixed(1); }
+    out+='<path d="'+d+'L'+X(xmax).toFixed(1)+' '+(H-pb)+'L'+X(xmin).toFixed(1)+' '+(H-pb)+'Z" fill="rgba(11,77,168,.09)"/>';
+    out+='<path d="'+d+'" fill="none" stroke="#0B4DA8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+    for(i=0;i<ticks.length;i++){
+      out+='<text x="'+X(ticks[i]).toFixed(1)+'" y="'+(H-pb+20)+'" text-anchor="middle" font-size="11.5" fill="#A0A8B8">'+(ticks[i]/1000)+'k</text>';
+    }
+    var mx=X(sel), my=Y(fn(sel)), anchor='middle', tx=mx;
+    if(mx < pl+70){ anchor='start'; tx=mx-6; }
+    if(mx > W-pr-70){ anchor='end'; tx=mx+6; }
+    out+='<line x1="'+mx.toFixed(1)+'" y1="'+my.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y2="'+(H-pb)+'" stroke="#F59A1B" stroke-width="2" stroke-dasharray="5 4"/>';
+    out+='<circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="7.5" fill="#F59A1B" stroke="#fff" stroke-width="3"/>';
+    out+='<text x="'+tx.toFixed(1)+'" y="'+(my-18).toFixed(1)+'" text-anchor="'+anchor+'" font-size="13.5" font-weight="800" fill="#8A5A00">'+money(fn(sel))+'</text>';
+    out+='<text x="'+pl+'" y="'+(pt-8)+'" font-size="11" font-weight="700" fill="#A0A8B8">'+ylab+'</text>';
+    svg.innerHTML=out;
+  }
+
+  /* ---------- battery ---------- */
+  var bState='RI', bModel='tesla', bCount=1;
+  var $=function(id){ return document.getElementById(id); };
+
+  function bDraw(){
+    var st=STATE[bState], m=MODEL[bModel], n=Math.max(1,Math.min(6,bCount));
+    bCount=n; $('bCount').value=n;
+    var summer = m.kw*n*st.rate*CONS;
+    var up = st.up(m.kwh*n)*CONS;
+    $('bUp').textContent = up>0 ? money(up) : 'None';
+    $('bUpNote').textContent = st.upNote;
+    $('bSummer').textContent = money(summer);
+    $('bFive').textContent = money(summer*5);
+
+    var vals=[], labs=[];
+    for(var i=1;i<=6;i++){ vals.push(m.kw*i*st.rate*CONS); labs.push(i===1?'1':'x'+i); }
+    bars($('bChart'), vals, labs, n-1, 'per summer');
+
+    $('bNote').innerHTML = '<b>How we got there.</b> ' + (bState==='CT'
+        ? 'Connecticut pays about $300 per kW per year through Energy Storage Solutions.'
+        : (bState==='MA' ? 'Massachusetts pays about $225 to $275 per kW through Mass Save ConnectedSolutions.' : 'Rhode Island pays about $225 per kW through Connected Solutions.'))
+      + ' We count ' + m.kw + ' kW per ' + m.name + ', which is the demand response slice, not the whole inverter. Then we show 85% of the result. The programs pay on how your battery actually performed during the events, so a mild summer pays less than a hot one.';
+  }
+
+  document.querySelectorAll('#bState button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#bState button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); bState=b.getAttribute('data-s'); bDraw();
+    });
+  });
+  $('bModel').addEventListener('change',function(){ bModel=this.value; bDraw(); });
+  $('bPlus').addEventListener('click',function(){ bCount=Math.min(6,bCount+1); bDraw(); });
+  $('bMinus').addEventListener('click',function(){ bCount=Math.max(1,bCount-1); bDraw(); });
+  $('bCount').addEventListener('input',function(){ var v=parseInt(this.value,10); if(!isNaN(v)){ bCount=Math.max(1,Math.min(6,v)); bDraw(); } });
+
+  /* ---------- SMART ---------- */
+  var SMART_STD=0.03, SMART_LI=0.06, SIZING=1.10, PROD=0.85, YEARS=10;
+  var sUsage=8000, sLI=false;
+
+  function smartYear(usage){ return usage*SIZING*PROD*(sLI?SMART_LI:SMART_STD); }
+
+  function sDraw(){
+    var u=Math.max(2000,Math.min(24000,sUsage)); sUsage=u; $('sUsage').value=u;
+    var rate=sLI?SMART_LI:SMART_STD;
+    var yr=smartYear(u);
+    $('sYear').textContent=money(yr);
+    $('sTen').textContent=money(yr*YEARS);
+    $('sRate').textContent=(rate*100).toFixed(0)+'\u00A2';
+    $('sRateNote').textContent=sLI?'per kWh, low income rate':'per kWh, standard rate';
+    line($('sChart'), 2000, 24000, smartYear, u, 'per year', [4000,8000,12000,16000,20000,24000]);
+    $('sNote').innerHTML='<b>How we got there.</b> SMART 3.0 pays '+(rate*100).toFixed(0)+'\u00A2 for every kWh a system 25 kW or under produces, for 10 years. '
+      + 'We size the system at 110% of your usage, count 85% of the modeled production, and multiply by the rate. '
+      + 'It is paid on metered production, so a cloudy year pays less, and the low income rate has to be verified by the program, not by us.';
+  }
+
+  $('sPlus').addEventListener('click',function(){ sUsage=Math.min(24000,sUsage+500); sDraw(); });
+  $('sMinus').addEventListener('click',function(){ sUsage=Math.max(2000,sUsage-500); sDraw(); });
+  $('sUsage').addEventListener('input',function(){ var v=parseInt(this.value,10); if(!isNaN(v)){ sUsage=v; sDraw(); } });
+  $('sLI').addEventListener('change',function(){ sLI=this.checked; sDraw(); });
+
+  bDraw(); sDraw();
+})();
+</script>
 </body>
 </html>
