@@ -76,9 +76,17 @@ h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;letter-spacing:-.015em;margi
 .ref-num{background:#F6F9FF;border:1px solid #DDE6F4;border-radius:11px;padding:16px}
 .ref-num b{display:block;font-size:clamp(22px,3.4vw,28px);font-weight:800;color:#0B4DA8;letter-spacing:-.02em}
 .ref-num span{display:block;margin-top:5px;font-size:12.5px;color:#5A6577;line-height:1.35}
-.ref-body{margin-top:22px;font-size:15px;color:#3D4A61;max-width:760px}
-.ref-body p+p{margin-top:12px}
-.ref-body b{color:#16233D}
+.ref-body{margin-top:24px;max-width:800px}
+.ref-kill{background:linear-gradient(150deg,#0A3F7E,#052A5E);border-radius:13px;padding:20px 22px}
+.ref-kill span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#FFC53D}
+.ref-kill p{margin:9px 0 0;font-size:clamp(17px,2.5vw,21px);font-weight:700;line-height:1.35;color:#fff;letter-spacing:-.01em}
+.ref-kill b{color:#FFC53D}
+.ref-ask{margin-top:12px;background:#FFF8E8;border:1px solid #F6DFAE;border-left:4px solid #F59A1B;border-radius:13px;padding:18px 22px}
+.ref-ask span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#8A5A00}
+.ref-ask p{margin:8px 0 0;font-size:clamp(19px,2.9vw,25px);font-weight:800;line-height:1.22;color:#16233D;letter-spacing:-.02em}
+.ref-ask b{color:#0B4DA8}
+.ref-line{margin:16px 0 0;font-size:14.5px;line-height:1.6;color:#3D4A61}
+.ref-line b{color:#0E1B33}
 .flag{margin-top:20px;border-left:4px solid #F59A1B;background:#FFF9EE;border-radius:0 10px 10px 0;padding:16px 18px;font-size:14px;color:#5A4708}
 .flag b{color:#7A5B00}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:24px}
@@ -267,13 +275,20 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
       </div>
 
       <div class="ref-body">
-        <p><b>Here is the part almost nobody explains.</b> The grant is not mailed to you. RI Commerce pays it by check to the <b>installing company</b>, and describes it as repaying the installer for a discount they already gave you. That is a perfectly fine way to run a program, but it means the money only reaches you if the discount is written into your contract at signing.</p>
-        <p>So the ask is not a promise, it is a subtraction. The grant money comes off your contract up front, at the rate the round publishes, and you sign the lower number. Ask what happens if the award lands under that figure, and ask when you will see the award letter. The award letter cannot come before you sign, because the application is filed after. The contract is the only thing you control at the table. If the grant is not taken off the price, you are being asked to trust that the money will find you later. It will not find you. It gets paid to whoever filed.</p>
-        <p>One more catch: <b>REF cannot be combined with the REG program.</b> Rhode Island makes you pick a lane. REF is a one time discount now. REG is a fixed per kilowatt hour price paid on your production for 15 or 20 years. Which one wins depends on your roof, your usage and how long you plan to stay, and the only honest way to answer it is to run both.</p>
+        <div class="ref-kill">
+          <span>The part nobody explains</span>
+          <p>The grant is not mailed to you. RI Commerce pays the <b>installer</b>, as a rebate for a discount they already gave you.</p>
+        </div>
+        <div class="ref-ask">
+          <span>So there is one ask</span>
+          <p>Take the grant off my contract <b>before I sign</b>.</p>
+        </div>
+        <p class="ref-line"><b>Not a promise. A subtraction.</b> The award letter cannot come before you sign, because the application is filed after. The contract is the only thing you control at the table.</p>
+        <p class="ref-line"><b>REF or REG, never both.</b> REF is cash off the price now. REG is a fixed price per kWh for 15 or 20 years. We run both before we recommend one.</p>
       </div>
 
       <div class="flag">
-        <b>The number for the next round is not published yet.</b> The next small scale round opens March 3, 2027, and the rate is set with the round. It could be the same, it could be lower. We will not quote you a figure we cannot show you in writing from RI Commerce, and we will not build a proposal around a guess. What we will do is tell you what the last round paid and what the current round says the day you sign.
+        <b>Next round opens March 3, 2027.</b> The rate is set with the round, so it is not published yet. It could hold, it could drop. We quote the last published rate and tell you what the new one says the day it lands.
       </div>
 
       <div class="steps">
