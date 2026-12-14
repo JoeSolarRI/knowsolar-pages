@@ -325,6 +325,10 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
  .nav .nav-links a,.nav-links a{font-size:10px;padding:5px 3px;letter-spacing:-.1px}
  .nav .nav-logo,.nav-logo{font-size:15px}
 }
+.roof-fig{margin:16px 0 0;border:1px solid #E3E9F2;border-radius:12px;overflow:hidden;background:#0A1B33;box-shadow:0 2px 14px rgba(8,43,87,.08)}
+.roof-fig img{display:block;width:100%;height:auto}
+.roof-fig figcaption{padding:9px 12px;font-size:12.5px;color:#5A6577;background:#fff;border-top:1px solid #E3E9F2}
+.roof-fig .rk{font-weight:800;color:#082B57}
 </style>
 </head>
 <body>
@@ -402,6 +406,11 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
           <div class="stat"><div class="k">Est. Monthly Savings</div><div class="v" id="stat-savings">&mdash;</div></div>
           <div class="stat"><div class="k">Est. Payback</div><div class="v" id="stat-payback">&mdash;</div></div>
         </div>
+
+        <figure class="roof-fig" id="roof-fig" style="display:none">
+          <img id="roof-img" alt="Overhead view of your roof, brighter where the sun is stronger">
+          <figcaption><span class="rk">Your roof, measured.</span> Brighter means more sun across the year.</figcaption>
+        </figure>
 
         <div class="inc-banner" id="inc-banner">
           <div class="t">You may qualify for up to</div>
@@ -640,6 +649,20 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
     showStep('step-error');
   }
 
+  var roofImageDataUrl = null;
+  function loadRoofImage(addr){
+    var fig = $('roof-fig'), img = $('roof-img');
+    roofImageDataUrl = null;
+    if (fig) fig.style.display = 'none';
+    if (!addr) return;
+    fetch(API + '/solarRoofImage', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ address: addr })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (d && d.dataUrl){ roofImageDataUrl = d.dataUrl; img.src = d.dataUrl; fig.style.display = 'block'; }
+    }).catch(function(){});
+  }
+
   function showResults(d){
     showStep('step-results');
     $('result-address').textContent = d.address || selectedAddress;
@@ -662,6 +685,8 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
     $('stat-production').textContent = (s.annualProductionKwh ? s.annualProductionKwh.toLocaleString() : '—') + ' kWh';
     $('stat-savings').textContent = (s.monthlySavings != null ? '$' + s.monthlySavings : '—');
     $('stat-payback').textContent = (s.paybackYears != null ? s.paybackYears + ' yrs' : '—');
+
+    loadRoofImage(d.address || selectedAddress);
 
     var inc = d.incentiveEligibility || {};
     var incNone = $('inc-none');
@@ -718,7 +743,8 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
           state: (calcData && calcData.state) || i.state || null,
           incentiveAmount: i.potentialAmount != null ? i.potentialAmount : 0,
           incentiveProgram: i.program || null,
-          incentiveNote: i.note || null
+          incentiveNote: i.note || null,
+          roofImageDataUrl: roofImageDataUrl
         };
       })())
     }).then(function(r){ return r.json(); }).then(function(d){
