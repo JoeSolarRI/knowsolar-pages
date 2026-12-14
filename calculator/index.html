@@ -392,15 +392,15 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
           </div>
           <div class="score-side">
             <div class="addr" id="result-address"></div>
-            <div class="sub">Measured from aerial imagery of your actual roof.</div>
+            <div class="sub">Estimated from aerial imagery of your actual roof.</div>
           </div>
         </div>
 
         <div class="stat-grid">
           <div class="stat"><div class="k">System Size</div><div class="v" id="stat-system-size">&mdash;</div></div>
-          <div class="stat"><div class="k">Annual Production</div><div class="v" id="stat-production">&mdash;</div></div>
+          <div class="stat"><div class="k">Annual Production (est.)</div><div class="v" id="stat-production">&mdash;</div></div>
           <div class="stat"><div class="k">Est. Monthly Savings</div><div class="v" id="stat-savings">&mdash;</div></div>
-          <div class="stat"><div class="k">Payback</div><div class="v" id="stat-payback">&mdash;</div></div>
+          <div class="stat"><div class="k">Est. Payback</div><div class="v" id="stat-payback">&mdash;</div></div>
         </div>
 
         <div class="inc-banner" id="inc-banner">
@@ -409,6 +409,7 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
           <p id="inc-text">in state solar incentives based on your roof.</p>
           <button type="button" class="inc-cta" id="inc-cta">Check My Eligibility</button>
         </div>
+        <p class="calc-note" id="inc-none" style="display:none"></p>
 
         <button type="button" class="calc-go" id="get-report-btn" style="margin-top:18px">Get My Full Report &rarr;</button>
         <p class="calc-note"><button type="button" class="calc-link" id="start-over-btn">Start over</button></p>
@@ -486,7 +487,7 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
 
 <script>
 (function(){
-  var API = 'https://solene-fbcc0bb6.base44.app/functions';
+  var API = 'https://chris-know-solar-1feb5eea.base44.app/functions';
   var selectedAddress = '';
   var selectedBill = 150;
   var calcData = null;
@@ -663,12 +664,20 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
     $('stat-payback').textContent = (s.paybackYears != null ? s.paybackYears + ' yrs' : '—');
 
     var inc = d.incentiveEligibility || {};
-    if (inc.eligible && inc.potentialAmount){
+    var incNone = $('inc-none');
+    if (inc.potentialAmount && Number(inc.potentialAmount) > 0){
       $('inc-amount').textContent = '$' + Number(inc.potentialAmount).toLocaleString();
-      $('inc-text').textContent = 'in state solar incentives based on your roof' + (inc.capped ? ' (capped at the program limit)' : '') + '.';
+      $('inc-text').textContent = (inc.label || 'in state solar incentives') + (inc.capped ? ' (capped at the program limit)' : '') + '.';
       $('inc-banner').style.display = 'block';
+      if (incNone) incNone.style.display = 'none';
     } else {
       $('inc-banner').style.display = 'none';
+      if (incNone && inc.note){
+        incNone.textContent = inc.note;
+        incNone.style.display = 'block';
+      } else if (incNone){
+        incNone.style.display = 'none';
+      }
     }
   }
 
@@ -690,15 +699,28 @@ footer{border-top:1px solid #E5EAF2;background:#fff;padding:34px 20px;text-align
 
     fetch(API + '/solarCalculatorLead', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({
-        name: name, phone: phone, email: email, source: 'knowsolar.com/calculator',
-        address: (calcData && calcData.address) || selectedAddress,
-        systemSizeKw: calcData && calcData.summary ? calcData.summary.systemSizeKw : null,
-        monthlySavings: calcData && calcData.summary ? calcData.summary.monthlySavings : null,
-        solarScore: calcData ? calcData.solarScore : null,
-        paybackYears: calcData && calcData.summary ? calcData.summary.paybackYears : null,
-        monthlyBill: selectedBill
-      })
+      body: JSON.stringify((function(){
+        var s = (calcData && calcData.summary) ? calcData.summary : {};
+        var i = (calcData && calcData.incentiveEligibility) ? calcData.incentiveEligibility : {};
+        return {
+          name: name, phone: phone, email: email, source: 'knowsolar.com/calculator',
+          address: (calcData && calcData.address) || selectedAddress,
+          monthlyBill: selectedBill,
+          solarScore: calcData ? calcData.solarScore : null,
+          systemSizeKw: s.systemSizeKw != null ? s.systemSizeKw : null,
+          panelCount: s.panelCount != null ? s.panelCount : null,
+          annualProductionKwh: s.annualProductionKwh != null ? s.annualProductionKwh : null,
+          monthlySavings: s.monthlySavings != null ? s.monthlySavings : null,
+          twentyYearSavings: s.twentyYearSavings != null ? s.twentyYearSavings : null,
+          paybackYears: s.paybackYears != null ? s.paybackYears : null,
+          carbonOffsetTonsPerYear: s.carbonOffsetTonsPerYear != null ? s.carbonOffsetTonsPerYear : null,
+          hasExistingSolar: !!s.hasExistingSolar,
+          state: (calcData && calcData.state) || i.state || null,
+          incentiveAmount: i.potentialAmount != null ? i.potentialAmount : 0,
+          incentiveProgram: i.program || null,
+          incentiveNote: i.note || null
+        };
+      })())
     }).then(function(r){ return r.json(); }).then(function(d){
       if (d && d.success) showStep('step-thanks');
       else alert((d && d.message) || 'Something went wrong. Please try again.');
