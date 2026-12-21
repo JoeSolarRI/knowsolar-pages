@@ -399,18 +399,30 @@ function finish(){
   $('o-25').textContent = fmt(net25);
   $('o-bill').textContent = fmt(bill) + '/mo';
 
-  /* Rhode Island REF grant: $0.70/W on the first 70 kW, $0.40/W above that.
-     Shown separately, never folded into the credit/MACRS math above. */
-  var REF_RATE_1 = 0.70, REF_RATE_2 = 0.40, REF_TIER_W = 70000;
+  /* Rhode Island REF commercial grant, published 2026 tiers: $0.70/W on the first
+     50 kW, $0.40/W on the second 50 kW, $0.30/W on the third, $0.20/W above that,
+     capped at $75,000 per application. Shown separately, never folded into the
+     credit/MACRS math above. Source: RI Commerce REF Commercial-Scale flyer,
+     revised 4/3/2026. */
+  var REF_TIERS = [[50000,0.70],[50000,0.40],[50000,0.30],[Infinity,0.20]], REF_CAP_COMM = 75000;
+  function refGrant(w){
+    var left = w, sum = 0;
+    for(var t=0; t<REF_TIERS.length && left>0; t++){
+      var take = Math.min(left, REF_TIERS[t][0]);
+      sum += take * REF_TIERS[t][1];
+      left -= take;
+    }
+    return Math.min(sum, REF_CAP_COMM);
+  }
   var refBox = $('refbox'), refVal = $('o-ref'), refCopy = $('ref-copy'), refK = $('ref-k');
   if(state === 'RI'){
     var watts = kw * 1000;
-    var refRaw = Math.min(watts, REF_TIER_W) * REF_RATE_1 + Math.max(0, watts - REF_TIER_W) * REF_RATE_2;
+    var refRaw = refGrant(watts);
     var refRound = Math.round(refRaw / 100) * 100;
     refK.textContent = 'Rhode Island REF grant potential';
     refVal.textContent = fmt(refRound);
     refVal.style.display = '';
-    refCopy.innerHTML = 'On top of the numbers above, not inside them. REF pays a published $0.70 per watt on the first 70 kW and $0.40 per watt after that, on an owned system. The fund is first come, rates reset each program round, and not every building qualifies. <a href="/book">Book now to see if you qualify</a>, or call <a href="tel:+14013586062">(401) 358-6062</a>.';
+    refCopy.innerHTML = 'On top of the numbers above, not inside them. REF pays a published $0.70 per watt on the first 50 kW, $0.40 on the second 50 kW, $0.30 on the third and $0.20 above that, capped at $75,000 per application, on an owned system. The fund is first come, rates reset each program round, and not every building qualifies. <a href="/book">Book now to see if you qualify</a>, or call <a href="tel:+14013586062">(401) 358-6062</a>.';
     refBox.className = 'roi-ref';
   } else {
     refK.textContent = 'Incentives for ' + (state === 'MA' ? 'Massachusetts' : 'Connecticut');
